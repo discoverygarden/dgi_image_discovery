@@ -17,6 +17,12 @@ use Drupal\node\NodeInterface;
 trait UrlGenerationTrait {
 
   /**
+   * @var bool $noStyleIfThumbnail
+   *   Flag to not apply image style to thumbnails.
+   */
+  public bool $noStyleIfThumbnail = FALSE;
+
+  /**
    * Get our image discovery service.
    *
    * @return \Drupal\dgi_image_discovery\ImageDiscoveryInterface
@@ -73,8 +79,7 @@ trait UrlGenerationTrait {
     }
 
     $generated_url->addCacheableDependency($image);
-
-    if (!$this->shouldStyleThumbnails()) {
+    if ($this->noStyleIfThumbnail) {
       // Ignore image style if we found a Thumbnail media derivative.
       $media_use_uri = $media
         ->{IslandoraUtils::MEDIA_USAGE_FIELD}
@@ -86,16 +91,6 @@ trait UrlGenerationTrait {
     }
 
     return $generated_url->setGeneratedUrl($style->buildUrl($image->getFileUri()));
-  }
-
-  /**
-   * Check if we should apply image styles when image is a Thumbnail.
-   *
-   * @return bool
-   *   Defaults to false if env var isn't set.
-   */
-  public function shouldStyleThumbnails() : bool {
-    return (bool) filter_input(INPUT_ENV, 'DGI_IMAGE_DISCOVERY__SHOULD_STYLE_TN', FILTER_VALIDATE_BOOLEAN);
   }
 
 }

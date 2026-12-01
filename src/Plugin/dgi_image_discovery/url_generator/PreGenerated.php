@@ -46,6 +46,8 @@ class PreGenerated extends UrlGeneratorPluginBase implements ContainerFactoryPlu
    * {@inheritDoc}
    */
   public function generate(NodeInterface $node, ImageStyleInterface $style): ?GeneratedUrl {
+    // Set UrlGenerationTrait property from UrlGenerationInterface function.
+    $this->noStyleIfThumbnail = $this->noStyleIfThumbnail();
     try {
       return $this->getGeneratedUrl($node, $style);
     }

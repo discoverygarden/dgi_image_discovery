@@ -37,7 +37,7 @@ class DiscoverOwnedThumbnailSubscriber extends AbstractImageDiscoverySubscriber 
 
     $results = $media_storage->getQuery()
       ->condition(IslandoraUtils::MEDIA_OF_FIELD, $node->id())
-      ->condition(Utility::MEDIA_USE_URI_FIELD, Utility::THUMBNAIL_URI)
+      ->condition(Utility::MEDIA_USE_URI_PROPERY_PATH, Utility::THUMBNAIL_URI)
       ->accessCheck()
       ->range(0, 1)
       ->execute();
@@ -48,7 +48,7 @@ class DiscoverOwnedThumbnailSubscriber extends AbstractImageDiscoverySubscriber 
       $results = $media_storage->getQuery()
         ->condition(IslandoraUtils::MEDIA_OF_FIELD, $node->id())
         ->condition('bundle', 'image')
-        ->condition(Utility::MEDIA_USE_URI_FIELD, Utility::ORIGINAL_FILE_URI)
+        ->condition(Utility::MEDIA_USE_URI_PROPERY_PATH, Utility::ORIGINAL_FILE_URI)
         ->accessCheck()
         ->range(0, 1)
         ->execute();

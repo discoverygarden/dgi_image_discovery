@@ -7,7 +7,7 @@ use Drupal\Islandora\IslandoraUtils;
 /**
  * Utility class with constants to avoid hardcoding things.
  */
-class Utility {
+final class Utility {
   const THUMBNAIL_URI = 'http://pcdm.org/use#ThumbnailImage';
   const ORIGINAL_FILE_URI = 'http://pcdm.org/use#OriginalFile';
   const MEDIA_USE_URI_FIELD = IslandoraUtils::MEDIA_USAGE_FIELD .

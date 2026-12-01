@@ -3,7 +3,8 @@
     "type": "drupal-module",
     "license": "GPL-3.0-only",
     "require": {
-      "drupal/search_api": "^1.19"
+      "drupal/search_api": "^1.19",
+       "drupal/islandora": "^2"
     },
     "conflict": {
       "drupal/core": "<10.2"

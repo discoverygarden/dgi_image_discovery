@@ -6,6 +6,8 @@ use Drupal\Islandora\IslandoraUtils;
 
 /**
  * Utility class with constants to avoid hardcoding things.
+ * 
+ * @internal
  */
 final class Utility {
   const THUMBNAIL_URI = 'http://pcdm.org/use#ThumbnailImage';

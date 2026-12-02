@@ -48,13 +48,6 @@ abstract class DeferredResolutionPluginBase extends PluginBase implements Deferr
   /**
    * {@inheritdoc}
    */
-  public function noStyleIfThumbnail() : bool {
-    return $this->configuration['no_style_if_tn'] ?? FALSE;
-  }
-
-  /**
-   * {@inheritdoc}
-   */
   public function label(): string {
     // Cast the label to a string since it is a TranslatableMarkup object.
     return (string) $this->pluginDefinition['label'];
@@ -69,7 +62,7 @@ abstract class DeferredResolutionPluginBase extends PluginBase implements Deferr
     $instance->entityTypeManager = $container->get('entity_type.manager');
     $instance->imageDiscovery = $container->get('dgi_image_discovery.service');
     // Set UrlGenerationTrait property from DeferredResolutionInterface function.
-    $instance->noStyleIfThumbnail = $instance->noStyleIfThumbnail();
+    $instance->noStyleIfThumbnail = $configuration['no_style_if_tn'] ?? FALSE;;
 
     return $instance;
   }

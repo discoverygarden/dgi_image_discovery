@@ -14,14 +14,6 @@ use Drupal\node\NodeInterface;
 interface DeferredResolutionInterface {
 
   /**
-   * Figure out if we should image style if media is Thumbnail.
-   *
-   * @return bool
-   *   True if we don't want to apply image style to thumbnails.
-   */
-  public function noStyleIfThumbnail() : bool;
-
-  /**
    * Returns the translated plugin label.
    */
   public function label(): string;

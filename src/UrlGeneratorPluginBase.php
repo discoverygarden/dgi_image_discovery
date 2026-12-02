@@ -14,6 +14,13 @@ abstract class UrlGeneratorPluginBase extends PluginBase implements UrlGenerator
   /**
    * {@inheritdoc}
    */
+  public function noStyleIfThumbnail() : bool {
+    return $this->configuration['no_style_if_tn'] ?? FALSE;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
   public function label(): string {
     // Cast the label to a string since it is a TranslatableMarkup object.
     return (string) $this->pluginDefinition['label'];

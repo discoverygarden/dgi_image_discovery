@@ -123,10 +123,13 @@ class DgiImageDiscovery extends ProcessorPluginBase implements ContainerFactoryP
       $fields = $this->getFieldsHelper()->filterForPropertyPath($fields, NULL, 'dgi_image_discovery');
       foreach ($fields as $field) {
         $config = $field->getConfiguration();
+        $url_generator_config = [
+          'no_style_if_tn' => (bool) $config['no_style_if_tn'] ?? FALSE,
+        ];
         /** @var \Drupal\image\ImageStyleInterface $image_style */
         $image_style = $this->entityTypeManager->getStorage('image_style')->load($config['image_style']);
         /** @var \Drupal\dgi_image_discovery\UrlGeneratorInterface $url_generator */
-        $url_generator = $this->urlGeneratorPluginManager->createInstance($config['url_generator'] ?? 'pre_generated');
+        $url_generator = $this->urlGeneratorPluginManager->createInstance($config['url_generator'] ?? 'pre_generated', $url_generator_config);
         $generated_url = $url_generator->generate($entity, $image_style);
         if ($generated_url) {
           $field->addValue($generated_url->getGeneratedUrl());

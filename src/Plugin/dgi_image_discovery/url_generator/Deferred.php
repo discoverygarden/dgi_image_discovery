@@ -26,6 +26,7 @@ class Deferred extends UrlGeneratorPluginBase {
    * {@inheritDoc}
    */
   public function generate(NodeInterface $node, ImageStyleInterface $style): GeneratedUrl {
+    // TODO: Maybe we need a different route/controller/param here to pass through config from noStyleIfThumbnail()?
     return Url::fromRoute(
       'dgi_image_discovery.deferred_resolution',
       [

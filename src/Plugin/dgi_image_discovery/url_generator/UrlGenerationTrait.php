@@ -6,13 +6,21 @@ use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\GeneratedUrl;
 use Drupal\Core\Http\Exception\CacheableNotFoundHttpException;
 use Drupal\dgi_image_discovery\ImageDiscoveryInterface;
+use Drupal\dgi_image_discovery\Utility;
 use Drupal\image\ImageStyleInterface;
+use Drupal\Islandora\IslandoraUtils;
 use Drupal\node\NodeInterface;
 
 /**
  * Styled image URL generation trait.
  */
 trait UrlGenerationTrait {
+
+  /**
+   * @var bool $noStyleIfThumbnail
+   *   Flag to not apply image style to thumbnails.
+   */
+  public bool $noStyleIfThumbnail = FALSE;
 
   /**
    * Get our image discovery service.
@@ -71,6 +79,16 @@ trait UrlGenerationTrait {
     }
 
     $generated_url->addCacheableDependency($image);
+    if ($this->noStyleIfThumbnail) {
+      // Ignore image style if we found a Thumbnail media derivative.
+      $media_use_uri = $media
+        ->{IslandoraUtils::MEDIA_USAGE_FIELD}
+        ->entity->{IslandoraUtils::EXTERNAL_URI_FIELD}
+        ->uri;
+      if ($media_use_uri == Utility::THUMBNAIL_URI) {
+        return $generated_url->setGeneratedUrl($image->createFileUrl(FALSE));
+      }
+    }
 
     return $generated_url->setGeneratedUrl($style->buildUrl($image->getFileUri()));
   }

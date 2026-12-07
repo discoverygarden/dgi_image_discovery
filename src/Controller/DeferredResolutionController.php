@@ -20,13 +20,21 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 class DeferredResolutionController implements ContainerInjectionInterface {
 
   /**
+   * @var bool $noStyleIfThumbnail
+   */
+  protected bool $noStyleIfThumbnail;
+
+  /**
    * Constructor.
    */
   public function __construct(
     protected readonly DeferredResolutionPluginManagerInterface $deferredResolutionPluginManager,
     protected readonly RendererInterface $renderer,
     protected readonly string $pluginId,
-  ) {}
+  ) {
+    // TODO: figure out how to get this set by the configuration from the search_api processor property.
+    $this->noStyleIfThumbnail = TRUE;
+  }
 
   /**
    * {@inheritDoc}
@@ -54,11 +62,14 @@ class DeferredResolutionController implements ContainerInjectionInterface {
    */
   public function resolve(ImageStyleInterface $style, NodeInterface $node) : CacheableResponseInterface {
     $context = new RenderContext();
+    $deferred_plugin_config = [
+      'no_style_if_tn' => $this->noStyleIfThumbnail,
+    ];
     /** @var \Drupal\Core\Cache\CacheableResponseInterface $response */
-    $response = $this->renderer->executeInRenderContext($context, function () use ($style, $node) {
+    $response = $this->renderer->executeInRenderContext($context, function () use ($style, $node, $deferred_plugin_config) {
       // @todo Make plugin configurable?
       /** @var \Drupal\dgi_image_discovery\DeferredResolutionInterface $plugin */
-      $plugin = $this->deferredResolutionPluginManager->createInstance($this->pluginId);
+      $plugin = $this->deferredResolutionPluginManager->createInstance($this->pluginId, $deferred_plugin_config);
 
       try {
         return $plugin->resolve($node, $style);
